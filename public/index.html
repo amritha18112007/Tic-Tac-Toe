@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="brand">
+      <span class="mark-x">X</span>
+      <span class="mark-o">O</span>
+    </header>
+    <section id="screen-register" class="card">
+      <h1 class="title">Tic-Tac-Toe</h1>
+      <p class="subtitle">Enter your name to play online</p>
+      <div class="input-group">
+        <label for="player-name">Player Name</label>
+        <input type="text" id="player-name" placeholder="e.g. Amritha"/>
+      </div>
+      <p id="register-error" class="error-text" hidden></p>
+      <button id="btn-continue" class="btn btn-yellow">Continue</button>
+    </section>
+    <section id="screen-room" class="card" hidden>
+      <h2 class="section-title">Welcome, <span id="display-player-name">Player</span></h2>
+      <p class="subtitle">Create a new room or join a friend using a room code.</p>
+      <button id="btn-create-room" class="btn btn-teal">Create New Room</button>
+      <div class="divider"><span>OR</span></div>
+
+      <div class="input-group">
+        <label for="room-code-input">Room Code</label>
+        <input type="text" id="room-code-input" placeholder="Enter 6-character code"maxlength="6" />
+      </div>
+      <p id="room-error" class="error-text" hidden></p>
+      <button id="btn-join-room" class="btn btn-yellow">Join Room</button>
+    </section>
+    <section id="screen-waiting" class="card center-text" hidden>
+      <div class="spinner" hidden="true"></div>
+      <h2 class="section-title">Waiting for Opponent</h2>
+      <p class="subtitle">Share this room code with your friend to start the game.</p>
+      <div class="room-code-box">
+        <span id="waiting-room-code">------</span>
+        <button id="btn-copy-code" class="btn-icon" title="Copy room code">Copy</button>
+      </div>
+      <div class="player-badge">
+        <span>You: <strong id="waiting-player-name">Player</strong></span>
+        <span class="badge-mark mark-x" id="waiting-player-mark">X</span>
+      </div>
+    </section>
+    <section id="screen-game" class="game-wrapper" hidden>
+      <div class="game-topbar">
+        <div class="room-pill">Room: <span id="game-room-code">------</span></div>
+        <div id="turn-indicator" class="turn-pill">
+          <span id="turn-mark" class="mark-x">X</span> TURN
+        </div>
+
+        <button id="btn-restart" class="btn-restart" title="Request Restart" > &#x21bb;</button>
+      </div>
+      <div id="game-board" class="board" >
+        <button class="cell" data-index="0" ></button>
+        <button class="cell" data-index="1" ></button>
+        <button class="cell" data-index="2"></button>
+        <button class="cell" data-index="3"></button>
+        <button class="cell" data-index="4"></button>
+        <button class="cell" data-index="5"></button>
+        <button class="cell" data-index="6""></button>
+        <button class="cell" data-index="7"></button>
+        <button class="cell" data-index="8"></button>
+      </div>
+      <div class="score-grid">
+        <div class="score-card score-x">
+          <span class="score-label" id="player-x-name">X (Player 1)</span>
+          <strong class="score-value" id="score-x">0</strong>
+        </div>
+        <div class="score-card score-tie">
+          <span class="score-label">Ties</span>
+          <strong class="score-value" id="score-ties">0</strong>
+        </div>
+        <div class="score-card score-o">
+          <span class="score-label" id="player-o-name">O (Player 2)</span>
+          <strong class="score-value" id="score-o">0</strong>
+        </div>
+      </div>
+      <p id="game-status" class="status-text">Game in progress</p>
+    </section>
+    <div id="modal-result" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <p id="result-subtitle" class="modal-subtitle">Round Over</p>
+        <h2 id="result-title" class="result-title">
+          <span id="result-mark" class="mark-x">X</span>
+          <span id="result-text">Takes the Round</span>
+        </h2>
+        <div class="modal-actions">
+          <button id="btn-quit" class="btn btn-silver">Leave</button>
+          <button id="btn-play-again" class="btn btn-yellow">Play Again</button>
+        </div>
+      </div>
+    </div>
+    <div id="modal-restart" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <p class="modal-subtitle">Restart Request</p>
+        <h2 class="section-title">Opponent wants to restart the game</h2>
+        <p class="subtitle">Do you accept?</p>
+        <div class="modal-actions">
+          <button id="btn-restart-reject" class="btn btn-silver">Reject</button>
+          <button id="btn-restart-accept" class="btn btn-teal">Accept</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
