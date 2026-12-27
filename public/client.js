@@ -6,28 +6,20 @@ let myMark="";
 
 const cells=document.querySelectorAll(".cell");
 
-function showScreen(screenId){
-    let register=document.getElementById("screen-register");
-    register.style.display="none";
-    let room=document.getElementById("screen-room");
-    room.style.display="none";
-    let wait=document.getElementById("screen-waiting");
-    wait.style.display="none";
-    let game=document.getElementById("screen-game");
-    game.style.display="none";
-
-    let screen=document.getElementById(screenId);
-    screen.style.display="flex";
+function showScreen(screenId) {
+    document.getElementById("screen-register").hidden = true;
+    document.getElementById("screen-room").hidden = true;
+    document.getElementById("screen-waiting").hidden = true;
+    document.getElementById("screen-game").hidden = true;
+    document.getElementById(screenId).hidden = false;
 }
 
-function showPopUp(popUpId){
-    let pop=document.getElementById(popUpId);
-    pop.style.display="flex";
+function showPopUp(popUpId) {
+    document.getElementById(popUpId).hidden = false;
 }
 
-function hidePopUp(popUpId){
-    let pop=document.getElementById(popUpId);
-    pop.style.display="none";
+function hidePopUp(popUpId) {
+    document.getElementById(popUpId).hidden = true;
 }
 
 showScreen("screen-register");
@@ -39,7 +31,7 @@ let continueBtn=document.getElementById("btn-continue");
 continueBtn.onclick=function(){
     playerName=document.getElementById("player-name").value.trim();
     let error=document.getElementById("register-error");
-    if(playerName === ""){
+    if(playerName == ""){
         error.textContent="Please enter your name.";
          error.hidden=false;
         return;
@@ -111,7 +103,6 @@ socket.on("roomCreated",function(data){
 
     let waitCode=document.getElementById("waiting-room-code");
     waitCode.textContent=currentRoomCode;
-
      let gameCode=document.getElementById("game-room-code");
     gameCode.textContent=currentRoomCode;
      let waitname=document.getElementById("waiting-player-name");
@@ -144,24 +135,24 @@ socket.on("gameUpdate",function(data){
     for(let i=0;i<cells.length;i++){
         cells[i].textContent=data.board[i];
         cells[i].className='cell';
-        if(data.board[i]==="X"){
+        if(data.board[i]=="X"){
             cells[i].className='cell mark-x occupied';
         }
-        else if(data.board[i]==="O"){
+        else if(data.board[i]=="O"){
             cells[i].className='cell mark-o occupied';
         }
     }
 
     let turnMark=document.getElementById("turn-mark");
     turnMark.textContent=data.turn;
-    if(data.turn==="X"){
+    if(data.turn=="X"){
         turnMark.className="mark-x";
     }
     else{
         turnMark.className="mark-o";
     }
 
-if(data.turn === myMark){
+if(data.turn == myMark){
     let status=document.getElementById("game-status");
     status.textContent="Your turn";
 }
@@ -189,42 +180,31 @@ if(data.scores){
 
 })
 
-socket.on("gameOver",function(data){
-    for(let i=0;i<data.winningCells.length;i++){
-        let cell=cells[data.winningCells[i]];
-        if(data.winner === "X"){
+socket.on("gameOver", function (data) {
+    for (let i = 0; i < data.winningCells.length; i++) {
+        let cell = cells[data.winningCells[i]];
+        if (data.winner == "X") {
             cell.classList.add("win-x");
-        }
-        else{
+        } else {
             cell.classList.add("win-o");
         }
     }
+    const resultMark = document.getElementById("result-mark");
+    const resultText = document.getElementById("result-text");
 
-const resultMark=document.getElementById("result-mark");
-const resultText=document.getElementById("result-text");
+    resultMark.textContent = "";
+    resultMark.hidden = true;
 
-if(!data.winner){
-    resultMark.textContent="";
-    resultText.textContent="It's a Draw";
-}
-else{
-    resultMark.textContent=data.winner;
-    if(data.winner === "X"){
-        resultMark.className="mark-x";
+    if (!data.winner) {
+        resultText.textContent = "It's a Draw";
+    } else if (data.winner == myMark) {
+        resultText.textContent = "You Win!";
+    } else {
+        resultText.textContent = "You Lose!";
     }
-    else{
-        resultMark.className="mark-o";
-    }
-    if(data.winner === myMark){
-        resultText.textContent="You Win!";
-    }
-    else{
-        resultText.textContent="You Lose!";
-    }
-}
+
     showPopUp("modal-result");
-
-})
+});
 
 socket.on("restartRequested",function(){
     showPopUp("modal-restart");
@@ -246,6 +226,18 @@ socket.on("opponentDisconnected",function(){
         cells[i].disabled=true;
     }
 })
+hidePopUp("modal-disconnect");
 
+document.getElementById("btn-disconnect-leave").onclick = function () {
+    window.location.reload();
+};
 
+socket.on("opponentDisconnected", function () {
+    hidePopUp("modal-result");
+    hidePopUp("modal-restart");
+    showPopUp("modal-disconnect");
 
+    for (let i = 0; i < cells.length; i++) {
+        cells[i].disabled = true;
+    }
+});

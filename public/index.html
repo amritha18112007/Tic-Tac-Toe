@@ -36,7 +36,7 @@
       <button id="btn-join-room" class="btn btn-yellow">Join Room</button>
     </section>
     <section id="screen-waiting" class="card center-text" hidden>
-      <div class="spinner" hidden="true"></div>
+        <div class="spinner" hidden="true"></div> to <div class="spinner"></div>
       <h2 class="section-title">Waiting for Opponent</h2>
       <p class="subtitle">Share this room code with your friend to start the game.</p>
       <div class="room-code-box">
@@ -64,7 +64,7 @@
         <button class="cell" data-index="3"></button>
         <button class="cell" data-index="4"></button>
         <button class="cell" data-index="5"></button>
-        <button class="cell" data-index="6""></button>
+        <button class="cell" data-index="6"></button>
         <button class="cell" data-index="7"></button>
         <button class="cell" data-index="8"></button>
       </div>
@@ -108,6 +108,16 @@
         </div>
       </div>
     </div>
+    <div id="modal-disconnect" class="modal-overlay" hidden>
+  <div class="modal-card">
+    <p class="modal-subtitle">Disconnected</p>
+    <h2 class="section-title">Opponent left the game</h2>
+    <p class="subtitle">The room has been closed.</p>
+    <div class="modal-actions">
+      <button id="btn-disconnect-leave" class="btn btn-yellow">Leave Room</button>
+    </div>
+  </div>
+</div>
   </main>
 
   <script src="/socket.io/socket.io.js"></script>

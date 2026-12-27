@@ -42,9 +42,7 @@ body {
   overflow-x: hidden;
 }
 
-[hidden] {
-  display: none;
-}
+
 
 .app-container {
   width: 100%;
@@ -444,7 +442,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
+  z-index: 1;
   padding: 16px;
 }
 
@@ -483,4 +481,8 @@ body {
   display: flex;
   gap: 14px;
   margin-top: 8px;
+}
+
+[hidden] {
+  display: none;
 }
