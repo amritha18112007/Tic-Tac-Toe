@@ -45,8 +45,8 @@ function getGameState(room) {
     board: room.board,
     turn: room.turn,
     players: {
-      X: room.players.X?.name ,
-      O: room.players.O?.name
+      X: room.players.name ,
+      O: room.players.name
     },
     scores: room.scores
   };
