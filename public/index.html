@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tic-Tac-Toe</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="app-container">
     <header class="brand">
@@ -17,7 +19,7 @@
       <p class="subtitle">Enter your name to play online</p>
       <div class="input-group">
         <label for="player-name">Player Name</label>
-        <input type="text" id="player-name" placeholder="e.g. Amritha"/>
+        <input type="text" id="player-name" placeholder="e.g. Amritha" />
       </div>
       <p id="register-error" class="error-text" hidden></p>
       <button id="btn-continue" class="btn btn-yellow">Continue</button>
@@ -30,13 +32,19 @@
 
       <div class="input-group">
         <label for="room-code-input">Room Code</label>
-        <input type="text" id="room-code-input" placeholder="Enter 6-character code"maxlength="6" />
+        <input type="text" id="room-code-input" placeholder="Enter 6-character code" maxlength="6" />
       </div>
       <p id="room-error" class="error-text" hidden></p>
       <button id="btn-join-room" class="btn btn-yellow">Join Room</button>
+      <div class="available-rooms">
+        <h3 class="available-title">Available Rooms</h3>
+        <div id="available-rooms-list" class="rooms-list">
+          <p class="subtitle">No open rooms yet.</p>
+        </div>
+      </div>
     </section>
     <section id="screen-waiting" class="card center-text" hidden>
-        <div class="spinner"></div>
+      <div class="spinner"></div>
       <h2 class="section-title">Waiting for Opponent</h2>
       <p class="subtitle">Share this room code with your friend to start the game.</p>
       <div class="room-code-box">
@@ -55,11 +63,11 @@
           <span id="turn-mark" class="mark-x">X</span> TURN
         </div>
 
-        <button id="btn-restart" class="btn-restart" title="Request Restart" > &#x21bb;</button>
+        <button id="btn-restart" class="btn-restart" title="Request Restart"> &#x21bb;</button>
       </div>
-      <div id="game-board" class="board" >
-        <button class="cell" data-index="0" ></button>
-        <button class="cell" data-index="1" ></button>
+      <div id="game-board" class="board">
+        <button class="cell" data-index="0"></button>
+        <button class="cell" data-index="1"></button>
         <button class="cell" data-index="2"></button>
         <button class="cell" data-index="3"></button>
         <button class="cell" data-index="4"></button>
@@ -82,8 +90,8 @@
           <strong class="score-value" id="score-o">0</strong>
         </div>
       </div>
-      <p id="game-status" class="status-text">Game in progress</p>
     </section>
+    <div id="toast-container" class="toast-container"></div>
     <div id="modal-result" class="modal-overlay" hidden>
       <div class="modal-card">
         <p id="result-subtitle" class="modal-subtitle">Round Over</p>
@@ -109,18 +117,19 @@
       </div>
     </div>
     <div id="modal-disconnect" class="modal-overlay" hidden>
-  <div class="modal-card">
-    <p class="modal-subtitle">Disconnected</p>
-    <h2 class="section-title">Opponent left the game</h2>
-    <p class="subtitle">The room has been closed.</p>
-    <div class="modal-actions">
-      <button id="btn-disconnect-leave" class="btn btn-yellow">Leave Room</button>
+      <div class="modal-card">
+        <p class="modal-subtitle">Disconnected</p>
+        <h2 class="section-title">Opponent left the game</h2>
+        <p class="subtitle">The room has been closed.</p>
+        <div class="modal-actions">
+          <button id="btn-disconnect-leave" class="btn btn-yellow">Leave Room</button>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
   </main>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="client.js"></script>
 </body>
+
 </html>

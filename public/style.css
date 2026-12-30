@@ -31,7 +31,7 @@
 }
 
 body {
-  font-family: "Segoe UI", Roboto,sans-serif;
+  font-family: "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-dark);
   color: var(--text-light);
   height: 100vh;
@@ -185,6 +185,7 @@ body {
   background-color: var(--yellow);
   box-shadow: 0 5px 0 var(--yellow-shadow);
 }
+
 .btn-yellow:hover {
   background-color: var(--yellow-hover);
 }
@@ -193,6 +194,7 @@ body {
   background-color: var(--teal);
   box-shadow: 0 5px 0 var(--teal-shadow);
 }
+
 .btn-teal:hover {
   background-color: var(--teal-hover);
 }
@@ -201,6 +203,7 @@ body {
   background-color: var(--silver);
   box-shadow: 0 5px 0 var(--silver-shadow);
 }
+
 .btn-silver:hover {
   background-color: var(--silver-hover);
 }
@@ -217,6 +220,7 @@ body {
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
+
 .btn-icon:hover {
   background-color: var(--silver-hover);
 }
@@ -342,7 +346,7 @@ body {
   border: none;
   border-radius: var(--radius-lg);
   box-shadow: 0 8px 0 var(--shadow-dark);
-  font-size: clamp(2.8rem,4vw, 4.2rem);
+  font-size: clamp(2.8rem, 4vw, 4.2rem);
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -480,4 +484,110 @@ body {
 
 [hidden] {
   display: none;
+}
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  z-index: 999;
+  pointer-events: none;
+  width: min(92vw, 380px);
+}
+
+.toast {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(31, 54, 65, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 191, 201, 0.22);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 600;
+  animation: toastSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.toast.hide {
+  animation: toastSlideOut 0.25s ease forwards;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px) scale(0.96);
+  }
+}
+
+.available-rooms {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.available-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--silver);
+  text-align: center;
+}
+
+.rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.room-item {
+  width: 100%;
+  background-color: var(--bg-card-deep);
+  border: 1px solid rgba(168, 191, 201, 0.2);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.room-item:hover {
+  border-color: var(--teal);
+  background-color: #162a35;
+}
+
+.room-item-code {
+  color: var(--yellow);
+  font-weight: 800;
+  letter-spacing: 2px;
 }
