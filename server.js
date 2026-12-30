@@ -32,7 +32,7 @@ function generateRoomCode() {
 // Check if any winning pattern is completed
 function checkWinner(board) {
   for (const [a, b, c] of win) {
-    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+    if (board[a] && board[a] == board[b] && board[a] == board[c]) {
       return { winner: board[a], winningCells: [a, b, c] };
     }
   }
@@ -56,11 +56,8 @@ function getGameState(room) {
 function getAvailableRooms() {
   const available = [];
   for (const [code, room] of rooms.entries()) {
-    if (room.status === "waiting" && room.players.O === null) {
-      available.push({
-        roomCode: code,
-        hostName: room.players.X?.name || "Player 1"
-      });
+    if (room.status == "waiting" && room.players.O == null) {
+      available.push({roomCode: code,hostName: room.players.X?.name || "Player 1"});
     }
   }
   return available;
@@ -95,7 +92,6 @@ io.on("connection", (socket) => {
     socket.join(roomCode);
     socket.data.roomCode = roomCode;
     socket.data.mark = "X";
-
     socket.emit("roomCreated", { roomCode, myMark: "X" });
     broadcastAvailableRooms();
   });
@@ -104,24 +100,19 @@ io.on("connection", (socket) => {
   socket.on("joinRoom", ({ roomCode, playerName }) => {
     const code = (roomCode || "").trim().toUpperCase();
     const room = rooms.get(code);
-
     if (!room) {
       socket.emit("roomError", { message: "Room not found. Check the code." });
       return;
     }
-
     if (room.players.O !== null) {
       socket.emit("roomError", { message: "Room is full (max 2 players)." });
       return;
     }
-
     room.players.O = { id: socket.id, name: playerName || "Player 2" };
     room.status = "playing";
-
     socket.join(code);
     socket.data.roomCode = code;
     socket.data.mark = "O";
-
     socket.emit("roomJoined", { roomCode: code, myMark: "O" });
     io.to(code).emit("gameUpdate", getGameState(room));
     broadcastAvailableRooms();
@@ -165,13 +156,11 @@ io.on("connection", (socket) => {
       });
       return;
     }
-
-    // Switch turn
-    room.turn = room.turn === "X" ? "O" : "X";
+    room.turn = room.turn == "X" ? "O" : "X";
     io.to(roomCode).emit("gameUpdate", getGameState(room));
   });
 
-  // 4. RESTART REQUEST (send only to the opponent)
+  // 4. RESTART REQUEST
   socket.on("restartRequest", ({ roomCode }) => {
     const room = rooms.get(roomCode);
     if (!room) return;
@@ -185,7 +174,7 @@ io.on("connection", (socket) => {
 
     if (accepted) {
       room.board = ["", "", "", "", "", "", "", "", ""];
-      room.starter = room.starter === "X" ? "O" : "X";
+      room.starter = room.starter == "X" ? "O" : "X";
       room.turn = room.starter;
       room.status = "playing";
       io.to(roomCode).emit("gameUpdate", getGameState(room));

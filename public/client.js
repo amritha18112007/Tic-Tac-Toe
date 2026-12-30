@@ -45,13 +45,13 @@ continueBtn.onclick = function () {
 
 let createBtn = document.getElementById("btn-create-room");
 createBtn.onclick = function () {
-    socket.emit("createRoom", { playerName: playerName });
+    socket.emit("createRoom", { playerName });
 }
 
 let joinBtn = document.getElementById("btn-join-room");
 joinBtn.onclick = function () {
     const code = document.getElementById("room-code-input").value.trim().toUpperCase();
-    socket.emit("joinRoom", { roomCode: code, playerName: playerName });
+    socket.emit("joinRoom", { roomCode: code, playerName});
 }
 
 let copyBtn = document.getElementById("btn-copy-code");
@@ -68,7 +68,7 @@ for (let i = 0; i < cells.length; i++) {
 
 function askRestart() {
     hidePopUp("modal-result");
-    showToast("Restart request sent. Waiting for opponent...", "warning");
+    showToast("Restart request sent. Waiting for opponent...");
     socket.emit("restartRequest", { roomCode: currentRoomCode });
 }
 
@@ -137,19 +137,19 @@ socket.on("gameUpdate", function (data) {
         cells[i].textContent = data.board[i];
         cells[i].disabled = false;
         cells[i].className = "cell";
-        if (data.board[i] === "X") {
+        if (data.board[i] == "X") {
             cells[i].className = "cell mark-x occupied";
-        } else if (data.board[i] === "O") {
+        } else if (data.board[i] == "O") {
             cells[i].className = "cell mark-o occupied";
         }
     }
     let turnMark = document.getElementById("turn-mark");
     turnMark.textContent = data.turn;
-    turnMark.className = data.turn === "X" ? "mark-x" : "mark-o";
-    if (data.turn === myMark) {
-        showToast("Your turn!", "info");
+    turnMark.className = data.turn == "X" ? "mark-x" : "mark-o";
+    if (data.turn == myMark) {
+        showToast("Your turn!");
     } else {
-        showToast("Opponent's turn!", "info");
+        showToast("Opponent's turn!");
     }
     if (data.players) {
         document.getElementById("player-x-name").textContent = data.players.X;
@@ -193,7 +193,7 @@ socket.on("restartRequested", function () {
 });
 
 socket.on("restartRejected", function () {
-    showToast("Opponent rejected the restart request.", "error");
+    showToast("Opponent rejected the restart request.");
 })
 
 socket.on("opponentDisconnected", function () {
@@ -216,17 +216,16 @@ socket.on("opponentDisconnected", function () {
     hidePopUp("modal-result");
     hidePopUp("modal-restart");
     showScreen("modal-disconnect");
-
     for (let i = 0; i < cells.length; i++) {
         cells[i].disabled = true;
     }
 });
 
 
-function showToast(message, type = "info") {
+function showToast(message) {
     const container = document.getElementById("toast-container");
     const toast = document.createElement("div");
-    toast.className = "toast " + type;
+    toast.className = "toast ";
     toast.textContent = message;
     container.appendChild(toast);
     setTimeout(() => {
@@ -245,7 +244,7 @@ window.addEventListener("beforeunload", function (e) {
 socket.on("availableRooms", function (roomsList) {
     const listEl = document.getElementById("available-rooms-list");
     listEl.innerHTML = "";
-    if (!roomsList || roomsList.length === 0)
+    if (!roomsList || roomsList.length == 0)
         listEl.innerHTML = '<p class="subtitle">No open rooms yet.</p>';
 
     roomsList.forEach(function (room) {
