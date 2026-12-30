@@ -14,10 +14,6 @@ function showScreen(screenId) {
     document.getElementById(screenId).hidden = false;
 }
 
-function showPopUp(popUpId) {
-    document.getElementById(popUpId).hidden = false;
-}
-
 function hidePopUp(popUpId) {
     document.getElementById(popUpId).hidden = true;
 }
@@ -203,11 +199,11 @@ socket.on("gameOver", function (data) {
         resultText.textContent = "You Lose!";
     }
 
-    showPopUp("modal-result");
+    showScreen("modal-result");
 });
 
 socket.on("restartRequested",function(){
-    showPopUp("modal-restart");
+    showScreen("modal-restart");
 });
 
 socket.on("restartRejected",function(){
@@ -235,7 +231,7 @@ document.getElementById("btn-disconnect-leave").onclick = function () {
 socket.on("opponentDisconnected", function () {
     hidePopUp("modal-result");
     hidePopUp("modal-restart");
-    showPopUp("modal-disconnect");
+    showScreen("modal-disconnect");
 
     for (let i = 0; i < cells.length; i++) {
         cells[i].disabled = true;
