@@ -75,7 +75,6 @@ body {
   box-shadow: 0 8px 0 var(--shadow-dark);
   display: flex;
   flex-direction: column;
-  height: 300px;
   gap: 16px;
 }
 
